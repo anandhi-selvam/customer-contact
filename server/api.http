@@ -1,0 +1,65 @@
+### Health
+GET http://localhost:5000/api/health
+
+### Create customer + first address
+POST http://localhost:5000/api/customers
+Content-Type: application/json
+
+{
+  "first_name": "Anandhi",
+  "last_name": "Selvam",
+  "phone_number": "9876543210",
+  "address": {
+    "address_details": "12, MG Road",
+    "city": "Karur",
+    "state": "TN",
+    "pin_code": "639001"
+  }
+}
+
+### List customers (search, filters, pagination, sorting)
+GET http://localhost:5000/api/customers?q=an&city=Karur&page=1&limit=5&sortBy=first_name&order=asc
+
+### Get single customer
+GET http://localhost:5000/api/customers/1
+
+### Add another address
+POST http://localhost:5000/api/customers/1/addresses
+Content-Type: application/json
+
+{
+  "address_details": "45, Anna Salai",
+  "city": "Chennai",
+  "state": "TN",
+  "pin_code": "600002"
+}
+
+### Get addresses
+GET http://localhost:5000/api/customers/1/addresses
+
+### Update address
+PUT http://localhost:5000/api/addresses/1
+Content-Type: application/json
+
+{
+  "city": "Karur",
+  "state": "Tamil Nadu"
+}
+
+### Delete address
+DELETE http://localhost:5000/api/addresses/1
+
+### Multi-address customers
+GET http://localhost:5000/api/customers-with-multiple-addresses
+
+### Update customer
+PUT http://localhost:5000/api/customers/1
+Content-Type: application/json
+
+{ "phone_number": "9999999999" }
+
+### Delete customer (blocked if has addresses)
+DELETE http://localhost:5000/api/customers/1
+
+### Force delete customer (cascade)
+DELETE http://localhost:5000/api/customers/1?force=1
